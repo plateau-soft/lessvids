@@ -3,7 +3,14 @@
   import { download_data } from "./stores/download";
   import { GM_download } from "$";
 
+  let downloading = $state(false);
+  let progress = $state(0);
+  let label_download = $derived(downloading ? `${progress}%` : "Download");
+
   function download() {
+    downloading = true;
+    progress = 0;
+
     const data = $download_data;
     if (!data?.download || !data?.metadata) return;
     const md = data.metadata;
@@ -14,6 +21,19 @@
       url: data.download,
       name: filename,
       saveAs: true,
+      onprogress: (resp) => {
+        progress = Math.round((resp.loaded / resp.total) * 100);
+      },
+      onload: () => {
+        downloading = false;
+      },
+      onerror: (err) => {
+        console.error(err);
+        downloading = false;
+      },
+      ontimeout: () => {
+        downloading = false;
+      },
     });
   }
 
@@ -40,7 +60,7 @@
 </script>
 
 <div id="lessvids">
-  <Button label="Download" onclick={download}></Button>
+  <Button label={label_download} onclick={download}></Button>
   <Button
     label="Metadata"
     onclick={metadata}

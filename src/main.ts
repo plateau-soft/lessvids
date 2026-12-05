@@ -5,8 +5,7 @@ import { Monkey_Fetch } from "./monkey_fetch";
 const VIDEO_PREFIX = "https://www.manyvids.com/Video/";
 const PROFILE_PREFIX = "https://www.manyvids.com/Profile/";
 
-const CONTAINER_SELECTOR =
-  ".videoPage-module-scss-module__g0T5Hq__activityLeft";
+const CONTAINER_SELECTOR = ".g0T5Hq_activityLeft";
 
 let app_instance: ReturnType<typeof mount> | undefined;
 let mounted_target: HTMLElement | undefined;

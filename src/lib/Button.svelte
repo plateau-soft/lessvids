@@ -14,9 +14,7 @@
   let main_color = $state("");
   let hover_color = $state("");
   onMount(() => {
-    const site_button = document.querySelector(
-      ".ItemActionButton-module-scss-module__nKPqYG__actionButton button",
-    );
+    const site_button = document.querySelector(".nKPqYG_actionButton button");
     if (!site_button) return;
     const styles = getComputedStyle(site_button);
     const before = getComputedStyle(site_button, "::before");
